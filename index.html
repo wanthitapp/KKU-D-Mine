@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KKU D-Mine : Student Skills Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1 class="sr-only">ค้นหานักศึกษาตามทักษะ KKU D-Mine</h1>
+        <p class="hero-lead">ค้นหานักศึกษาที่มีทักษะ..</p>
+        <div class="hero-title" aria-hidden="true"><span class="typed" id="hero-typed"></span><span class="caret"></span></div>
+        <form class="hero-search" role="search" action="explorer.html">
+          <label class="sr-only" for="q">ค้นหาทักษะที่คุณต้องการ</label>
+          <input id="q" name="q" type="search" placeholder="ค้นหาทักษะที่คุณต้องการ เช่น Python, ออกแบบกราฟิก">
+          <button class="btn" type="submit">ค้นหา</button>
+        </form>
+        <div class="hero-chips" id="hero-chips"></div>
+      </div>
+    </section>
+
+    <div class="container cat-wrap"><div class="cat-card" id="cat-list" role="group" aria-label="หมวดหมู่ทักษะ"></div></div>
+
+    <section class="section">
+      <div class="container">
+        <h2 id="feat-title">นักศึกษาแนะนำ</h2>
+        <p class="muted">ข้อมูลตัวอย่างสำหรับต้นแบบ ระดับทักษะเป็นการประเมินตนเอง</p>
+        <div class="grid" id="profile-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <h2>ขั้นตอนการใช้งาน</h2>
+        <ol class="steps">
+          <li><h3>กรอกข้อมูลพื้นฐาน</h3><p>สมัครใจบันทึกข้อมูลและเลือกขอบเขตการเปิดเผย</p></li>
+          <li><h3>เพิ่มทักษะและระดับ</h3><p>เลือกทักษะมาตรฐานและประเมินระดับ 1 ถึง 5</p></li>
+          <li><h3>แนบหลักฐานผลงาน</h3><p>เพิ่มลิงก์ผลงานเพื่อเพิ่มความน่าเชื่อถือ</p></li>
+          <li><h3>ค้นหาและวิเคราะห์</h3><p>ค้นหาคนตามทักษะและดูภาพรวมบน Dashboard</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container"><div class="stats" id="stats"></div></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
