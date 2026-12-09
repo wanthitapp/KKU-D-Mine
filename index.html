@@ -1,61 +1,1727 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KKU D-Mine : Student Skills Intelligence Platform</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KKU D-Mine | Student Skills Intelligence Platform - มหาวิทยาลัยขอนแก่น</title>
+  <!-- Google Fonts: Prompt & Sarabun เพื่อความสวยงามและเป็นทางการแบบสถาบันการศึกษา -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Sarabun', 'sans-serif'],
+            body: ['Sarabun', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            kku: {
+              brick: '#A73B24',
+              brickDark: '#862B18',
+              orange: '#D9531E',
+              gold: '#EAB308',
+              amber: '#F59E0B',
+              cream: '#FFFBF7',
+              soft: '#FEF3E7',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(167, 59, 36, 0.08)',
+            'card': '0 4px 20px -2px rgba(30, 41, 59, 0.07)',
+            'float': '0 14px 35px -6px rgba(167, 59, 36, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFBF7;
+      color: #1E293B;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      top: 0 !important;
+    }
+    /* ซ่อนแถบแบนเนอร์ด้านบนสุดของ Google Translate เพื่อไม่ให้ดัน Layout เพี้ยน */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
+      display: none !important;
+    }
+    .goog-tooltip {
+      display: none !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    /* ปรับแต่ง Google Translate Widget ในเมนูดรอปดาวน์ */
+    #google_translate_element select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      color: #1E293B;
+      background-color: #FFFBF7;
+      outline: none;
+      cursor: pointer;
+    }
+    #google_translate_element select:focus {
+      border-color: #D9531E;
+    }
+    .goog-logo-link, .goog-te-gadget span {
+      display: none !important;
+    }
+    .goog-te-gadget {
+      color: transparent !important;
+      font-size: 0 !important;
+    }
+    /* Custom Scrollbar สำหรับแถบหมวดหมู่ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body>
-  <div id="site-header"></div>
-  <main id="main">
-    <section class="hero">
-      <div class="container">
-        <h1 class="sr-only">ค้นหานักศึกษาตามทักษะ KKU D-Mine</h1>
-        <p class="hero-lead">ค้นหานักศึกษาที่มีทักษะ..</p>
-        <div class="hero-title" aria-hidden="true"><span class="typed" id="hero-typed"></span><span class="caret"></span></div>
-        <form class="hero-search" role="search" action="explorer.html">
-          <label class="sr-only" for="q">ค้นหาทักษะที่คุณต้องการ</label>
-          <input id="q" name="q" type="search" placeholder="ค้นหาทักษะที่คุณต้องการ เช่น Python, ออกแบบกราฟิก">
-          <button class="btn" type="submit">ค้นหา</button>
-        </form>
-        <div class="hero-chips" id="hero-chips"></div>
+<body class="antialiased selection:bg-amber-200 selection:text-kku-brick">
+
+  <!-- 1. Top Announcement Bar (แถบประกาศบนสุดสไตล์ Fastwork + อัตลักษณ์ มข.) -->
+  <div class="bg-gradient-to-r from-[#862B18] via-[#A73B24] to-[#D9531E] text-white text-xs sm:text-sm py-2 px-4 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-center">
+      <span class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 px-2.5 py-0.5 rounded-full text-xs font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+        KKU HUSO • Information Science
+      </span>
+      <span data-i18n="topBannerText" class="font-normal tracking-wide">
+        แพลตฟอร์มฐานข้อมูลและวิเคราะห์ศักยภาพนักศึกษา สาขาวิชาสารสนเทศศาสตร์ มหาวิทยาลัยขอนแก่น
+      </span>
+      <button onclick="openAuthOrManager()" data-i18n="topBannerBtn" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold px-3 py-0.5 rounded-full text-xs transition shadow-sm cursor-pointer">
+        ลงทะเบียนทักษะเลย
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Main Header (เมนูหลักกดเปลี่ยนหน้าได้ทุกเมนู + ปุ่มเปลี่ยนภาษาทั่วโลก + ปุ่มเข้าสู่ระบบ มข.) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
+      
+      <!-- Left: โลโก้ KKU D-Mine & Navigation Menus -->
+      <div class="flex items-center gap-6 lg:gap-8">
+        <!-- Brand Logo -->
+        <button onclick="switchView('explorer')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#A73B24] via-[#D9531E] to-[#EAB308] p-0.5 shadow-md group-hover:scale-105 transition">
+            <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+              <!-- Custom KKU Geometric Brick-Gold SVG Emblem -->
+              <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#A73B24" stroke-width="2.5" fill="#FEF3E7"/>
+                <path d="M18 9L25.5 13.3V22L18 26.3L10.5 22V13.3L18 9Z" fill="url(#kkuGrad)"/>
+                <circle cx="18" cy="17.6" r="3" fill="#FFFBF7"/>
+                <defs>
+                  <linearGradient id="kkuGrad" x1="10.5" y1="9" x2="25.5" y2="26.3" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#D9531E"/>
+                    <stop offset="1" stop-color="#EAB308"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-lg sm:text-xl tracking-tight text-[#A73B24]">KKU <span class="text-[#D9531E]">D-Mine</span></span>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-none hidden sm:block">Khon Kaen University</p>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button onclick="switchView('explorer')" id="nav-explorer" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition cursor-pointer bg-orange-50 text-[#A73B24]">
+            <span data-i18n="navExplorer">สำรวจทักษะนักศึกษา</span>
+          </button>
+          <button onclick="switchView('teamboard')" id="nav-teamboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#A73B24] hover:bg-orange-50/60 transition cursor-pointer">
+            <span data-i18n="navTeam">ประกาศหาทีมโปรเจกต์</span>
+          </button>
+          <button onclick="switchView('analytics')" id="nav-analytics" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#A73B24] hover:bg-orange-50/60 transition cursor-pointer flex items-center gap-1.5">
+            <span data-i18n="navAnalytics">วิเคราะห์ภาพรวม (Dashboard)</span>
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Controls: ลงผลงาน / PDPA / เปลี่ยนภาษาทุกภาษา / เข้าสู่ระบบ มข. -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        
+        <!-- Primary Action Button: ลงผลงาน / จัดการทักษะ -->
+        <button onclick="openAuthOrManager()" class="bg-gradient-to-r from-[#A73B24] to-[#D9531E] hover:from-[#862B18] hover:to-[#A73B24] text-white text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2 rounded-xl shadow-sm hover:shadow transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          <span data-i18n="btnPostWork">ลงผลงาน / จัดการทักษะ</span>
+        </button>
+
+        <!-- PDPA & System Info Bell Button -->
+        <button onclick="openPdpaModal()" title="นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)" class="p-2 rounded-xl text-slate-600 hover:text-[#A73B24] hover:bg-orange-50 border border-transparent hover:border-orange-100 transition relative cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full"></span>
+        </button>
+
+        <!-- All-World Languages Switcher Dropdown -->
+        <div class="relative" id="langMenuWrapper">
+          <button onclick="toggleLangDropdown()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-orange-300 bg-white hover:bg-orange-50/50 text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer" title="เปลี่ยนภาษาได้ทุกภาษาบนโลก">
+            <span id="currentLangFlag" class="text-base leading-none">🇹🇭</span>
+            <span id="currentLangCode" class="hidden sm:inline font-semibold text-slate-700">TH</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+            </svg>
+          </button>
+
+          <!-- Language Dropdown Panel (Quick Switch + All World Languages via Google Translate) -->
+          <div id="langDropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-orange-100 p-4 z-50">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
+              <span class="text-xs font-semibold text-[#A73B24] flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+                </svg>
+                เลือกภาษา (All World Languages)
+              </span>
+              <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">130+ ภาษา</span>
+            </div>
+
+            <!-- ภาษายอดนิยมกดเปลี่ยนได้ทันที -->
+            <div class="grid grid-cols-2 gap-1.5 mb-3">
+              <button onclick="selectQuickLanguage('th', '🇹🇭', 'TH')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-medium text-slate-700 border border-slate-100 cursor-pointer">
+                <span>🇹🇭</span> ไทย (Thai)
+              </button>
+              <button onclick="selectQuickLanguage('en', '🇬🇧', 'EN')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-medium text-slate-700 border border-slate-100 cursor-pointer">
+                <span>🇬🇧</span> English
+              </button>
+              <button onclick="selectQuickLanguage('zh-CN', '🇨🇳', 'ZH')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-medium text-slate-700 border border-slate-100 cursor-pointer">
+                <span>🇨🇳</span> 中文 (จีน)
+              </button>
+              <button onclick="selectQuickLanguage('ja', '🇯🇵', 'JA')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-medium text-slate-700 border border-slate-100 cursor-pointer">
+                <span>🇯🇵</span> 日本語 (ญี่ปุ่น)
+              </button>
+              <button onclick="selectQuickLanguage('ko', '🇰🇷', 'KO')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-medium text-slate-700 border border-slate-100 cursor-pointer">
+                <span>🇰🇷</span> 한국어 (เกาหลี)
+              </button>
+              <button onclick="selectQuickLanguage('lo', '🇱🇦', 'LO')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-medium text-slate-700 border border-slate-100 cursor-pointer">
+                <span>🇱🇦</span> ລາວ (ลาว)
+              </button>
+            </div>
+
+            <!-- Google Translate Full World Language Selector -->
+            <div class="pt-2 border-t border-slate-100">
+              <label class="block text-[11px] text-slate-500 mb-1.5">ค้นหาและเปลี่ยนเป็นภาษาอื่น ๆ ทั่วโลก:</label>
+              <div id="google_translate_element"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Auth Button (เข้าสู่ระบบด้วยเมล มข. / โปรไฟล์ผู้ใช้) -->
+        <div id="authHeaderSlot">
+          <button onclick="openLoginModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50/70 hover:bg-orange-100 text-[#A73B24] text-xs sm:text-sm font-medium transition cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-[#A73B24] text-white flex items-center justify-center text-xs font-bold">KKU</span>
+            <span data-i18n="btnLogin" class="hidden sm:inline">เข้าสู่ระบบ มข.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar (แสดงเฉพาะหน้าจอมือถือ เพื่อให้กดเข้าได้ทุกเมนูสะดวก) -->
+    <div class="flex md:hidden border-t border-orange-100 bg-white px-2 py-1.5 justify-around text-xs font-medium">
+      <button onclick="switchView('explorer')" id="m-nav-explorer" class="px-3 py-1.5 rounded-lg bg-orange-50 text-[#A73B24]">สำรวจทักษะ</button>
+      <button onclick="switchView('teamboard')" id="m-nav-teamboard" class="px-3 py-1.5 rounded-lg text-slate-600">ประกาศหาทีม</button>
+      <button onclick="switchView('analytics')" id="m-nav-analytics" class="px-3 py-1.5 rounded-lg text-slate-600">วิเคราะห์ภาพรวม</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: SKILL EXPLORER (หน้าหลักสไตล์ Fastwork: Hero + หมวดหมู่ + การ์ดผลงาน) -->
+  <!-- ===================================================================== -->
+  <main id="view-explorer" class="block">
+    
+    <!-- Hero Banner (ไล่เฉดสีส้มอิฐ-เหลืองทองอ่อน สไตล์ Fastwork) -->
+    <section class="relative bg-gradient-to-b from-[#FDE7D4] via-[#FEF3E7] to-[#FFFBF7] pt-10 pb-24 px-4 sm:px-6 overflow-hidden">
+      <!-- ลวดลายวงกลมประดับพื้นหลังอย่างสุภาพ -->
+      <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-amber-300/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute top-10 -right-20 w-96 h-96 rounded-full bg-orange-400/15 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-orange-200/80 text-[#A73B24] text-xs font-semibold shadow-xs mb-4">
+          <span>🏛️ คณะมนุษยศาสตร์และสังคมศาสตร์ มหาวิทยาลัยขอนแก่น</span>
+        </div>
+        <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight mb-3">
+          ค้นพบศักยภาพและทักษะนักศึกษา <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#A73B24] to-[#EAB308]">KKU D-Mine</span>
+        </h1>
+        <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-10 font-body">
+          ก้าวข้ามข้อจำกัดของเกรดเฉลี่ย สู่ฐานข้อมูลทักษะเชิงประจักษ์ 6 หมวดหมู่ พร้อมหลักฐานผลงานจริง เพื่อการสร้างทีมและพัฒนาศักยภาพอย่างเป็นระบบ
+        </p>
+
+        <!-- Centered Search Bar + Mascot Peeking Over (เหมือนแถบค้นหาและตัวมาสคอตในภาพตัวอย่าง) -->
+        <div class="relative max-w-2xl mx-auto">
+          <!-- Mascot SVG นกฮูกวิชาการสีส้ม-ทองเกาะขอบช่องค้นหา -->
+          <div class="absolute -top-9 right-8 sm:right-14 z-20 mascot-float pointer-events-none select-none" aria-hidden="true">
+            <svg class="w-14 h-12" viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- ตัวมาสคอต -->
+              <path d="M18 46C18 28 27 16 40 16C53 16 62 28 62 46H18Z" fill="#FFFBF7" stroke="#A73B24" stroke-width="2.5"/>
+              <!-- หมวกรับปริญญาใบจิ๋ว -->
+              <path d="M40 6L56 12L40 18L24 12L40 6Z" fill="#A73B24"/>
+              <path d="M52 13.5V20" stroke="#EAB308" stroke-width="2" stroke-linecap="round"/>
+              <!-- ดวงตากลมโต -->
+              <circle cx="33" cy="32" r="4.5" fill="#1E293B"/>
+              <circle cx="34.5" cy="30.5" r="1.5" fill="white"/>
+              <circle cx="47" cy="32" r="4.5" fill="#1E293B"/>
+              <circle cx="48.5" cy="30.5" r="1.5" fill="white"/>
+              <!-- จะงอยปากสีเหลืองทอง -->
+              <path d="M37 36L40 41L43 36H37Z" fill="#F59E0B"/>
+              <!-- มือเกาะขอบช่องค้นหา -->
+              <ellipse cx="23" cy="46" rx="5" ry="3.5" fill="#D9531E"/>
+              <ellipse cx="57" cy="46" rx="5" ry="3.5" fill="#D9531E"/>
+            </svg>
+          </div>
+
+          <!-- Pill Search Box -->
+          <div class="bg-white rounded-full shadow-float border border-orange-200/80 p-1.5 sm:p-2 flex items-center gap-2 transition focus-within:ring-4 focus-within:ring-amber-400/25">
+            <div class="pl-3.5 text-[#D9531E]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleFilterChange()"
+              placeholder="ค้นหาทักษะ ชื่อนักศึกษา หรือผลงาน เช่น Python, UI/UX, Data Analytics..."
+              class="w-full bg-transparent text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none py-1.5"
+            />
+            <!-- AI Skill Match Toggle Switch (เลียนแบบปุ่ม Ask AI ในภาพตัวอย่าง) -->
+            <div class="flex items-center gap-2 pr-2 pl-3 border-l border-slate-200 shrink-0">
+              <span class="text-xs font-semibold text-[#A73B24] hidden sm:inline">AI Match</span>
+              <button
+                type="button"
+                id="aiMatchToggle"
+                onclick="toggleAiMatch()"
+                role="switch"
+                aria-checked="false"
+                title="เปิดโหมดจับคู่ทักษะอัจฉริยะ (Cross-functional Skill Match)"
+                class="w-10 h-5.5 rounded-full bg-slate-200 p-0.5 transition-colors duration-200 flex items-center cursor-pointer"
+              >
+                <span id="aiMatchKnob" class="w-4.5 h-4.5 rounded-full bg-white shadow transform transition-transform duration-200"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Match Helper Banner (แสดงเมื่อเปิดสวิตช์ AI Match) -->
+          <div id="aiMatchBanner" class="hidden mt-3 bg-white/95 border border-amber-300 rounded-2xl p-3 text-left shadow-sm flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-slate-700">
+              <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-900 font-bold">AI Skill Match</span>
+              <span>แนะนำจับคู่ทีมข้ามสายงานอัตโนมัติ: คลิกเลือกโจทย์โปรเจกต์เพื่อกรองคนที่มีทักษะเสริมกัน</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="applyAiPreset('web')" class="px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-[#A73B24] font-medium cursor-pointer">ทีมพัฒนาเว็บ & UI/UX</button>
+              <button onclick="applyAiPreset('data')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-medium cursor-pointer">ทีมวิจัย & Data Analytics</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="container cat-wrap"><div class="cat-card" id="cat-list" role="group" aria-label="หมวดหมู่ทักษะ"></div></div>
+    <!-- Overlapping Floating White Category Bar (แถบหมวดหมู่สีขาวลอยซ้อนขอบ Hero เหมือนในรูป) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20">
+      <div class="bg-white rounded-3xl shadow-soft border border-orange-100/90 p-3 sm:p-5">
+        
+        <!-- 7 Category Icon Tabs (ทั้งหมด + 6 หมวดหมู่หลักตาม Concept Paper) -->
+        <div class="flex items-stretch justify-between gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+          <!-- Tab 0: ทั้งหมด -->
+          <button onclick="selectCategory('all')" data-cat="all" class="cat-tab active group flex-1 min-w-[115px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-[#D9531E] bg-orange-50/70 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#A73B24] to-[#EAB308] text-white flex items-center justify-center mb-2 shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-[#A73B24] text-center leading-tight">ทักษะทั้งหมด</span>
+          </button>
 
-    <section class="section">
-      <div class="container">
-        <h2 id="feat-title">นักศึกษาแนะนำ</h2>
-        <p class="muted">ข้อมูลตัวอย่างสำหรับต้นแบบ ระดับทักษะเป็นการประเมินตนเอง</p>
-        <div class="grid" id="profile-grid" aria-live="polite"></div>
+          <!-- Tab 1: Digital & Technology -->
+          <button onclick="selectCategory('Digital & Technology')" data-cat="Digital & Technology" class="cat-tab group flex-1 min-w-[125px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-transparent hover:bg-orange-50/40 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-orange-100 text-slate-600 group-hover:text-[#A73B24] flex items-center justify-center mb-2 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-700 text-center leading-tight">ดิจิทัลและเทคโนโลยี</span>
+          </button>
+
+          <!-- Tab 2: Creative & Design -->
+          <button onclick="selectCategory('Creative & Design')" data-cat="Creative & Design" class="cat-tab group flex-1 min-w-[125px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-transparent hover:bg-orange-50/40 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-amber-100 text-slate-600 group-hover:text-amber-700 flex items-center justify-center mb-2 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-700 text-center leading-tight">สร้างสรรค์และออกแบบ</span>
+          </button>
+
+          <!-- Tab 3: Language & Communication -->
+          <button onclick="selectCategory('Language & Communication')" data-cat="Language & Communication" class="cat-tab group flex-1 min-w-[125px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-transparent hover:bg-orange-50/40 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-orange-100 text-slate-600 group-hover:text-[#A73B24] flex items-center justify-center mb-2 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-700 text-center leading-tight">ภาษาและการสื่อสาร</span>
+          </button>
+
+          <!-- Tab 4: Management & Leadership -->
+          <button onclick="selectCategory('Management & Leadership')" data-cat="Management & Leadership" class="cat-tab group flex-1 min-w-[125px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-transparent hover:bg-orange-50/40 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-amber-100 text-slate-600 group-hover:text-amber-700 flex items-center justify-center mb-2 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-700 text-center leading-tight">บริหารจัดการและผู้นำ</span>
+          </button>
+
+          <!-- Tab 5: Research & Analytical -->
+          <button onclick="selectCategory('Research & Analytical')" data-cat="Research & Analytical" class="cat-tab group flex-1 min-w-[125px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-transparent hover:bg-orange-50/40 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-orange-100 text-slate-600 group-hover:text-[#A73B24] flex items-center justify-center mb-2 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-700 text-center leading-tight">วิจัยและวิเคราะห์ข้อมูล</span>
+          </button>
+
+          <!-- Tab 6: Social & Other -->
+          <button onclick="selectCategory('Social & Other')" data-cat="Social & Other" class="cat-tab group flex-1 min-w-[125px] flex flex-col items-center justify-center p-3 rounded-2xl border-b-3 border-transparent hover:bg-orange-50/40 transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-amber-100 text-slate-600 group-hover:text-amber-700 flex items-center justify-center mb-2 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-700 text-center leading-tight">ทักษะสังคมและจิตอาสา</span>
+          </button>
+        </div>
+
+        <!-- Secondary Filter Bar (กรองตามชั้นปี ระดับความชำนาญ และสถานะหลักฐานยืนยัน) -->
+        <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterYear" onchange="handleFilterChange()" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 focus:border-[#D9531E] focus:outline-none cursor-pointer">
+              <option value="all">ทุกชั้นปี (ปี 1 - ปี 4)</option>
+              <option value="1">ชั้นปีที่ 1</option>
+              <option value="2">ชั้นปีที่ 2</option>
+              <option value="3">ชั้นปีที่ 3</option>
+              <option value="4">ชั้นปีที่ 4</option>
+            </select>
+
+            <select id="filterLevel" onchange="handleFilterChange()" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 focus:border-[#D9531E] focus:outline-none cursor-pointer">
+              <option value="0">ทุกระดับความสามารถ (1-5)</option>
+              <option value="3">ระดับ 3 (Intermediate) ขึ้นไป</option>
+              <option value="4">ระดับ 4 (Advanced) ขึ้นไป</option>
+              <option value="5">ระดับ 5 (Expert) เท่านั้น</option>
+            </select>
+
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 rounded-xl text-amber-900 cursor-pointer select-none">
+              <input type="checkbox" id="filterVerified" onchange="handleFilterChange()" class="accent-[#A73B24] rounded cursor-pointer" />
+              <span>มีหลักฐานผลงานยืนยัน (Verified)</span>
+            </label>
+          </div>
+
+          <div class="text-xs text-slate-500">
+            แสดงผล <span id="resultCount" class="font-bold text-[#A73B24]">0</span> รายการทักษะสาธารณะ
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section section--soft">
-      <div class="container">
-        <h2>ขั้นตอนการใช้งาน</h2>
-        <ol class="steps">
-          <li><h3>กรอกข้อมูลพื้นฐาน</h3><p>สมัครใจบันทึกข้อมูลและเลือกขอบเขตการเปิดเผย</p></li>
-          <li><h3>เพิ่มทักษะและระดับ</h3><p>เลือกทักษะมาตรฐานและประเมินระดับ 1 ถึง 5</p></li>
-          <li><h3>แนบหลักฐานผลงาน</h3><p>เพิ่มลิงก์ผลงานเพื่อเพิ่มความน่าเชื่อถือ</p></li>
-          <li><h3>ค้นหาและวิเคราะห์</h3><p>ค้นหาคนตามทักษะและดูภาพรวมบน Dashboard</p></li>
-        </ol>
+    <!-- Visual Portfolio & Skill Cards Grid (การ์ดผลงานสไตล์ Fastwork 4 คอลัมน์) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ทักษะและผลงานโดดเด่นของนักศึกษา</h2>
+          <p class="text-xs sm:text-sm text-slate-500">แสดงเฉพาะข้อมูลที่นักศึกษายินยอมเปิดเผยโปรไฟล์สาธารณะตามหลักเกณฑ์ PDPA</p>
+        </div>
+        <button onclick="openAuthOrManager()" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#A73B24] hover:text-[#D9531E] cursor-pointer">
+          <span>+ เพิ่มทักษะของคุณ</span>
+        </button>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container"><div class="stats" id="stats"></div></div>
+      <!-- Grid Container -->
+      <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Cards rendered dynamically via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptySkillsState" class="hidden text-center py-16 bg-white rounded-3xl border border-orange-100">
+        <div class="w-14 h-14 rounded-2xl bg-orange-50 text-[#D9531E] flex items-center justify-center mx-auto mb-3 text-2xl">🔍</div>
+        <h3 class="font-semibold text-slate-800">ไม่พบข้อมูลทักษะที่ตรงกับเงื่อนไขการค้นหา</h3>
+        <p class="text-xs text-slate-500 mt-1 mb-4">ลองปรับเปลี่ยนคำค้นหา หรือล้างตัวกรองเพื่อดูทักษะทั้งหมดของนักศึกษา</p>
+        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-[#A73B24] text-white text-xs font-medium cursor-pointer">ล้างตัวกรองทั้งหมด</button>
+      </div>
     </section>
   </main>
-  <div id="site-footer"></div>
-  <script src="js/auth.js"></script>
-  <script src="js/lang.js"></script>
-  <script src="js/works.js"></script>
-  <script src="js/app.js"></script>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: TEAM BOARD (กระดานประกาศหาทีมทำงานข้ามสายงาน)                 -->
+  <!-- ===================================================================== -->
+  <section id="view-teamboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="bg-gradient-to-r from-[#A73B24] to-[#D9531E] rounded-3xl p-6 sm:p-8 text-white mb-8 shadow-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-xs font-bold mb-2">Cross-Functional Collaboration</span>
+        <h2 class="text-2xl sm:text-3xl font-bold">กระดานประกาศหาทีมโปรเจกต์และการแข่งขัน</h2>
+        <p class="text-sm text-orange-100 mt-1">จับคู่นักศึกษาที่มีทักษะเสริมกัน (เช่น สาย Dev + UI/UX + Data Analytics + Content) เพื่อสร้างทีมที่มีศักยภาพสูงสุด</p>
+      </div>
+      <button onclick="openTeamPostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold px-5 py-3 rounded-2xl text-sm shadow transition shrink-0 cursor-pointer">
+        + ประกาศหาสมาชิกทีม
+      </button>
+    </div>
+
+    <div id="teamBoardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Team cards rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: SKILL ANALYTICS DASHBOARD (วิเคราะห์ข้อมูลภาพรวม 6 มิติ)        -->
+  <!-- ===================================================================== -->
+  <section id="view-analytics" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#D9531E]">Skills Intelligence Dashboard</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">รายงานวิเคราะห์ภาพรวมทักษะและช่องว่าง (Skill Gap)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">ข้อมูลสรุปเชิงวิเคราะห์แบบเรียลไทม์สำหรับคณาจารย์ ผู้บริหารหลักสูตร และสโมสรนักศึกษา</p>
+      </div>
+      <div class="bg-white border border-orange-200 rounded-2xl px-4 py-2.5 text-xs text-slate-600 shadow-xs">
+        อัปเดตล่าสุด: <span id="analyticsTimestamp" class="font-semibold text-[#A73B24]">วันนี้</span> • กลุ่มตัวอย่างสาขาสารสนเทศศาสตร์
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards (ตาม Section 5.2 ของ Concept Paper) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-card">
+        <div class="text-xs text-slate-500 font-medium">จำนวนนักศึกษาในระบบ</div>
+        <div class="text-2xl sm:text-3xl font-bold text-[#A73B24] mt-1" id="kpiTotalStudents">0</div>
+        <div class="text-[11px] text-emerald-600 mt-1 font-medium">ยืนยันตัวตนด้วย @kkumail.com</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-card">
+        <div class="text-xs text-slate-500 font-medium">รายการทักษะทั้งหมด</div>
+        <div class="text-2xl sm:text-3xl font-bold text-[#D9531E] mt-1" id="kpiTotalSkills">0</div>
+        <div class="text-[11px] text-slate-500 mt-1">ครอบคลุม 6 หมวดหมู่มาตรฐาน</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-card">
+        <div class="text-xs text-slate-500 font-medium">ระดับความชำนาญเฉลี่ย</div>
+        <div class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1"><span id="kpiAvgLevel">0.0</span> <span class="text-sm font-normal text-slate-400">/ 5.0</span></div>
+        <div class="text-[11px] text-slate-500 mt-1">เกณฑ์ประเมินตนเอง 5 ระดับ</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-card">
+        <div class="text-xs text-slate-500 font-medium">อัตราการมีหลักฐานผลงาน</div>
+        <div class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1"><span id="kpiEvidenceRate">0</span>%</div>
+        <div class="text-[11px] text-[#A73B24] mt-1 font-medium">Portfolio / GitHub / Certificate</div>
+      </div>
+    </div>
+
+    <!-- Charts & Insights Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Chart 1: Skill Distribution by 6 Categories -->
+      <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-orange-100 shadow-card">
+        <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-1">1. การกระจายตัวของทักษะแยกตาม 6 หมวดหมู่ (Skill Distribution)</h3>
+        <p class="text-xs text-slate-500 mb-5">เปรียบเทียบจำนวนรายการทักษะและระดับความชำนาญเฉลี่ยในแต่ละด้าน</p>
+        <div id="categoryChartContainer" class="space-y-4">
+          <!-- Bars rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Chart 2: Top Skill Gaps & Most Wanted Skills -->
+      <div class="bg-white rounded-3xl p-6 border border-orange-100 shadow-card flex flex-col justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-1">2. ช่องว่างทางทักษะ (Top Skill Gaps)</h3>
+          <p class="text-xs text-slate-500 mb-5">ทักษะที่นักศึกษาต้องการพัฒนาเพิ่มเติมสูงสุด (แนวทางจัดอบรม/Workshop)</p>
+          <div id="skillGapContainer" class="space-y-3">
+            <!-- Skill gaps rendered dynamically -->
+          </div>
+        </div>
+        <div class="mt-6 p-4 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 border border-amber-200/70">
+          <div class="text-xs font-bold text-[#A73B24] mb-1">💡 ข้อเสนอแนะเชิงนโยบายหลักสูตร</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            ควรจัดอบรมเชิงปฏิบัติการด้าน <strong>Data Analytics & AI Prompting</strong> และ <strong>Full-Stack Web Development</strong> เพื่อเติมเต็มความต้องการของนักศึกษาชั้นปีที่ 2–3 ก่อนออกสหกิจศึกษา
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: KKU EMAIL LOGIN MODAL (บังคับล็อกอินด้วยเมลมหาวิทยาลัยขอนแก่น)   -->
+  <!-- ===================================================================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-orange-100 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('loginModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+
+      <!-- KKU Header -->
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#A73B24] to-[#EAB308] text-white font-bold text-xl flex items-center justify-center mx-auto mb-3 shadow-md">
+          KKU
+        </div>
+        <h3 class="text-xl font-bold text-slate-900">เข้าสู่ระบบ KKU D-Mine</h3>
+        <p class="text-xs text-slate-500 mt-1">กรุณาใช้อีเมลของมหาวิทยาลัยขอนแก่น (<span class="font-semibold text-[#A73B24]">@kkumail.com</span> หรือ <span class="font-semibold text-[#A73B24]">@kku.ac.th</span>)</p>
+      </div>
+
+      <!-- Error Alert Box -->
+      <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs leading-relaxed"></div>
+
+      <form onsubmit="handleKkuLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">อีเมลมหาวิทยาลัยขอนแก่น (KKU Mail) *</label>
+          <input
+            type="email"
+            id="loginEmail"
+            required
+            placeholder="เช่น thananya.p@kkumail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-[#D9531E] focus:ring-2 focus:ring-orange-100 focus:outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล *</label>
+            <input
+              type="text"
+              id="loginName"
+              required
+              placeholder="ระบุชื่อ-นามสกุลจริง"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-[#D9531E] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชั้นปี *</label>
+            <select id="loginYear" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-[#D9531E] focus:outline-none bg-white">
+              <option value="1">ปี 1</option>
+              <option value="2" selected>ปี 2</option>
+              <option value="3">ปี 3</option>
+              <option value="4">ปี 4</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PDPA 2-Level Consent Checkboxes (ตาม Section 8.1 ของ Concept Paper) -->
+        <div class="bg-orange-50/70 border border-orange-200/80 rounded-2xl p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[#A73B24]">ความยินยอมคุ้มครองข้อมูลส่วนบุคคล (PDPA)</div>
+          <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="pdpaAnalytics" checked required class="mt-0.5 accent-[#A73B24]" />
+            <span><strong>ระดับที่ 1 (จำเป็น):</strong> ยินยอมให้นำข้อมูลทักษะไปวิเคราะห์ภาพรวมทางสถิติแบบไม่ระบุตัวตน</span>
+          </label>
+          <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="pdpaPublic" checked class="mt-0.5 accent-[#A73B24]" />
+            <span><strong>ระดับที่ 2 (เลือกได้):</strong> ยินยอมให้เผยแพร่โปรไฟล์ทักษะและลิงก์ผลงานในหน้าสำรวจสาธารณะ (ซ่อนรหัสนักศึกษาและเบอร์โทรอัตโนมัติ)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#A73B24] to-[#D9531E] hover:from-[#862B18] hover:to-[#A73B24] text-white font-semibold text-sm shadow-md transition cursor-pointer">
+          เข้าสู่ระบบด้วยเมลมหาวิทยาลัย
+        </button>
+      </form>
+
+      <!-- ปุ่มทดลองเข้าสู่ระบบด่วนสำหรับทดสอบ -->
+      <div class="mt-4 pt-4 border-t border-slate-100 text-center">
+        <button type="button" onclick="quickDemoLogin()" class="text-xs text-[#A73B24] hover:underline font-medium cursor-pointer">
+          ⚡ ทดลองเข้าสู่ระบบด่วนด้วยบัญชีตัวอย่าง (wanthita.p@kkumail.com)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PORTFOLIO & SKILL MANAGER (ลงผลงาน + แก้ไข + ลบข้อมูลได้จริง)    -->
+  <!-- ===================================================================== -->
+  <div id="managerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-orange-100 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('managerModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+
+      <!-- User Profile Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100 pr-8">
+        <div class="flex items-center gap-3">
+          <div id="mgrAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#A73B24] to-[#EAB308] text-white font-bold text-lg flex items-center justify-center shadow">
+            KK
+          </div>
+          <div>
+            <h3 id="mgrUserName" class="font-bold text-slate-900 text-lg">ชื่อนักศึกษา</h3>
+            <p id="mgrUserEmail" class="text-xs text-[#A73B24] font-medium">email@kkumail.com</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs bg-orange-50 border border-orange-200 px-3 py-2 rounded-xl text-slate-700 cursor-pointer">
+            <input type="checkbox" id="mgrPublicToggle" onchange="toggleUserPublicStatus()" class="accent-[#A73B24]" />
+            <span>เปิดเผยโปรไฟล์สู่สาธารณะ</span>
+          </label>
+          <button onclick="logoutUser()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-xs font-medium text-slate-600 transition cursor-pointer">
+            ออกจากระบบ
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Form: เพิ่มหรือแก้ไขผลงาน/ทักษะ -->
+        <div class="lg:col-span-6 bg-[#FFFBF7] p-5 rounded-2xl border border-orange-100">
+          <div class="flex items-center justify-between mb-4">
+            <h4 id="formModeTitle" class="font-bold text-[#A73B24] text-base">+ ลงผลงาน / เพิ่มทักษะใหม่</h4>
+            <button type="button" id="cancelEditBtn" onclick="resetWorkForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer">ยกเลิกการแก้ไข</button>
+          </div>
+
+          <form onsubmit="saveStudentWork(event)" class="space-y-3.5">
+            <input type="hidden" id="editWorkId" value="" />
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อทักษะหรือชื่อผลงานโดดเด่น *</label>
+              <input type="text" id="workTitle" required placeholder="เช่น พัฒนาเว็บแอปพลิเคชันด้วย Python & HTML/JS" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:border-[#D9531E] focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">หมวดหมู่ทักษะ (6 หมวด) *</label>
+                <select id="workCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:border-[#D9531E] focus:outline-none">
+                  <option value="Digital & Technology">1. ดิจิทัลและเทคโนโลยี</option>
+                  <option value="Creative & Design">2. ความคิดสร้างสรรค์และการออกแบบ</option>
+                  <option value="Language & Communication">3. ภาษาและการสื่อสาร</option>
+                  <option value="Management & Leadership">4. การบริหารจัดการและความเป็นผู้นำ</option>
+                  <option value="Research & Analytical">5. การวิจัยและการวิเคราะห์</option>
+                  <option value="Social & Other">6. ทักษะทางสังคมและด้านอื่น ๆ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ระดับความชำนาญ (1-5) *</label>
+                <select id="workLevel" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:border-[#D9531E] focus:outline-none">
+                  <option value="1">1 - Beginner (เริ่มต้น)</option>
+                  <option value="2">2 - Basic (พื้นฐาน)</option>
+                  <option value="3" selected>3 - Intermediate (ปานกลาง)</option>
+                  <option value="4">4 - Advanced (สูง)</option>
+                  <option value="5">5 - Expert (เชี่ยวชาญ)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดประสบการณ์และผลงาน *</label>
+              <textarea id="workDesc" rows="3" required placeholder="อธิบายบทบาท หน้าที่ เครื่องมือที่ใช้ หรือผลลัพธ์ของผลงาน..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:border-[#D9531E] focus:outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทหลักฐานประกอบ</label>
+                <select id="workEvidenceType" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:border-[#D9531E] focus:outline-none">
+                  <option value="Portfolio">เว็บไซต์ / Portfolio</option>
+                  <option value="GitHub">ซอร์สโค้ดบน GitHub</option>
+                  <option value="Certificate">ใบประกาศนียบัตร (Certificate)</option>
+                  <option value="Project Report">รายงานวิจัย / โครงงาน</option>
+                  <option value="None">ไม่มีหลักฐานแนบ (ประเมินตนเอง)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ลิงก์หลักฐานผลงาน (URL)</label>
+                <input type="url" id="workEvidenceUrl" placeholder="https://github.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:border-[#D9531E] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ทักษะที่อยากพัฒนาเพิ่ม (Skill Gap)</label>
+                <input type="text" id="workDesiredSkill" placeholder="เช่น Machine Learning, Public Speaking" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:border-[#D9531E] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ธีมสีหน้าปกการ์ด</label>
+                <select id="workTheme" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:border-[#D9531E] focus:outline-none">
+                  <option value="brick">ส้มอิฐ มข. (KKU Brick)</option>
+                  <option value="gold">เหลืองทองอำพัน (Royal Gold)</option>
+                  <option value="sunset">ส้ม-ทองไล่เฉด (Sunset KKU)</option>
+                  <option value="slate">กรมท่าวิชาการ (Academic Slate)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="saveWorkBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#A73B24] to-[#D9531E] hover:from-[#862B18] hover:to-[#A73B24] text-white font-semibold text-sm shadow transition cursor-pointer">
+              บันทึกข้อมูลทักษะและผลงาน
+            </button>
+          </form>
+        </div>
+
+        <!-- Right List: รายการผลงานของฉัน (กดแก้ไข / ลบได้ทันที) -->
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-slate-900 text-base">รายการทักษะและผลงานของคุณ (<span id="myWorksCount">0</span>)</h4>
+            <span class="text-[11px] text-slate-500">คลิกแก้ไขหรือลบได้ตลอดเวลา</span>
+          </div>
+          <div id="myWorksList" class="space-y-3 overflow-y-auto max-h-[460px] pr-1">
+            <!-- User's works rendered here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: WORK DETAIL MODAL (ดูรายละเอียดผลงานและหลักฐานของนักศึกษา)      -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-orange-100 relative">
+      <button onclick="closeModal('detailModal')" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center cursor-pointer">✕</button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: POST TEAM REQUEST MODAL (ลงประกาศหาทีมโปรเจกต์)               -->
+  <!-- ===================================================================== -->
+  <div id="teamModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-orange-100 relative">
+      <button onclick="closeModal('teamModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <h3 class="text-lg font-bold text-[#A73B24] mb-1">+ ลงประกาศหาสมาชิกทีมโปรเจกต์</h3>
+      <p class="text-xs text-slate-500 mb-4">ระบุรายละเอียดงานและทักษะที่กำลังมองหาในสาขาสารสนเทศศาสตร์</p>
+      <form onsubmit="submitTeamPost(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อโปรเจกต์ / การแข่งขัน *</label>
+          <input type="text" id="teamTitle" required placeholder="เช่น ทีมแข่ง Hackathon ด้าน Smart Campus" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-[#D9531E] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ตำแหน่ง / ทักษะที่ต้องการ *</label>
+          <input type="text" id="teamRoles" required placeholder="เช่น UI/UX Designer 1 คน, Frontend Dev 1 คน" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-[#D9531E] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดเพิ่มเติม *</label>
+          <textarea id="teamDesc" rows="3" required placeholder="อธิบายขอบเขตงาน ช่วงเวลา หรือช่องทางติดต่อ..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-[#D9531E] focus:outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#A73B24] hover:bg-[#862B18] text-white font-semibold text-sm cursor-pointer">เผยแพร่ประกาศหาทีม</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: PDPA & ETHICS INFO MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="pdpaModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-orange-100 relative">
+      <button onclick="closeModal('pdpaModal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-[#A73B24] flex items-center justify-center font-bold">PDPA</div>
+        <div>
+          <h3 class="font-bold text-slate-900">จริยธรรมข้อมูลและการคุ้มครองข้อมูลส่วนบุคคล</h3>
+          <p class="text-xs text-slate-500">KKU D-Mine : Student Skills Intelligence Platform</p>
+        </div>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p>1. <strong>การยืนยันตัวตนด้วยอีเมลมหาวิทยาลัย:</strong> จำกัดสิทธิ์การลงข้อมูลเฉพาะนักศึกษาและบุคลากรที่ใช้ <code>@kkumail.com</code> หรือ <code>@kku.ac.th</code> เท่านั้น</p>
+        <p>2. <strong>การขอความยินยอม 2 ระดับ:</strong> แยกความยินยอมเพื่อการวิเคราะห์ทางสถิติแบบไม่ระบุตัวตน ออกจากความยินยอมในการเผยแพร่โปรไฟล์สาธารณะ</p>
+        <p>3. <strong>การปกป้องข้อมูลอ่อนไหว:</strong> ระบบจะไม่แสดงรหัสนักศึกษา เบอร์โทรศัพท์ หรือข้อมูลส่วนตัวเชิงลึกในหน้าสาธารณะ และเจ้าของข้อมูลสามารถแก้ไขหรือถอนความยินยอมได้ตลอดเวลา</p>
+      </div>
+      <button onclick="closeModal('pdpaModal')" class="mt-5 w-full py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#A73B24] font-semibold text-xs sm:text-sm cursor-pointer">รับทราบและปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification (แทนการใช้ alert() ตามมาตรฐานความปลอดภัย) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-amber-400/40 flex items-center gap-2.5 text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+      <span id="toastMessage">ดำเนินการเรียบร้อย</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-orange-100 mt-12 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-gradient-to-r from-[#A73B24] to-[#EAB308]"></span>
+        <span class="font-semibold text-slate-700">KKU D-Mine : Student Skills Intelligence Platform</span>
+      </div>
+      <p class="text-center sm:text-right">
+        สาขาวิชาสารสนเทศศาสตร์ คณะมนุษยศาสตร์และสังคมศาสตร์ มหาวิทยาลัยขอนแก่น • Discover Skills. Visualize Potential.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Google Translate Script สำหรับเปลี่ยนภาษาได้ทุกภาษาบนโลก -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'th',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Main Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. ข้อมูลตั้งต้น (Initial Seed Data) อ้างอิงตามโครงสร้าง 5 ตารางของ KKU D-Mine
+    // =========================================================================
+    const LEVEL_LABELS = {
+      1: '1 - Beginner',
+      2: '2 - Basic',
+      3: '3 - Intermediate',
+      4: '4 - Advanced',
+      5: '5 - Expert'
+    };
+
+    const CATEGORY_THAI = {
+      'Digital & Technology': 'ดิจิทัลและเทคโนโลยี',
+      'Creative & Design': 'ความคิดสร้างสรรค์และการออกแบบ',
+      'Language & Communication': 'ภาษาและการสื่อสาร',
+      'Management & Leadership': 'การบริหารจัดการและผู้นำ',
+      'Research & Analytical': 'การวิจัยและการวิเคราะห์',
+      'Social & Other': 'ทักษะทางสังคมและอื่น ๆ'
+    };
+
+    const THEME_STYLES = {
+      brick: 'from-[#862B18] via-[#A73B24] to-[#D9531E]',
+      gold: 'from-[#B45309] via-[#D97706] to-[#EAB308]',
+      sunset: 'from-[#A73B24] via-[#EA580C] to-[#F59E0B]',
+      slate: 'from-[#1E293B] via-[#334155] to-[#A73B24]'
+    };
+
+    const INITIAL_WORKS = [
+      {
+        id: 'w1',
+        studentName: 'ธนัญญา ภาพันธ์',
+        email: 'thananya.p@kkumail.com',
+        year: '2',
+        title: 'Data Analytics & Looker Studio Dashboard',
+        category: 'Research & Analytical',
+        level: 4,
+        description: 'ออกแบบโครงสร้างฐานข้อมูลเชิงสัมพันธ์ 5 ตาราง ทำความสะอาดข้อมูล (Data Cleaning) และสร้าง Interactive Dashboard วิเคราะห์ทักษะนักศึกษาด้วย Looker Studio',
+        evidenceType: 'Portfolio',
+        evidenceUrl: 'https://lookerstudio.google.com',
+        desiredSkill: 'Python Machine Learning',
+        theme: 'brick',
+        isPublic: true
+      },
+      {
+        id: 'w2',
+        studentName: 'วรรณทิตา ประไพร',
+        email: 'wanthita.p@kkumail.com',
+        year: '2',
+        title: 'Full-Stack Web Development (HTML/JS & Apps Script)',
+        category: 'Digital & Technology',
+        level: 4,
+        description: 'พัฒนาเว็บแอปพลิเคชันระบบฐานข้อมูลนักศึกษา เชื่อมต่อ API ด้วย Google Apps Script และจัดระบบ Deployment บน GitHub Pages',
+        evidenceType: 'GitHub',
+        evidenceUrl: 'https://github.com/wanthitapp/KKU-D-Mine',
+        desiredSkill: 'React & Cloud Database',
+        theme: 'sunset',
+        isPublic: true
+      },
+      {
+        id: 'w3',
+        studentName: 'กัลยากร กัลยาบุตร',
+        email: 'kanyakorn.k@kkumail.com',
+        year: '2',
+        title: 'UI/UX Design & Design System บน Figma',
+        category: 'Creative & Design',
+        level: 5,
+        description: 'ออกแบบ User Interface และประสบการณ์ผู้ใช้งาน (UX) สำหรับแพลตฟอร์มดิจิทัล จัดทำ Prototype และระบบสีตามอัตลักษณ์องค์กร',
+        evidenceType: 'Portfolio',
+        evidenceUrl: 'https://www.figma.com',
+        desiredSkill: 'Motion Graphic & 3D Web',
+        theme: 'gold',
+        isPublic: true
+      },
+      {
+        id: 'w4',
+        studentName: 'วรัณรัตน์ วงศ์เครือศร',
+        email: 'waranrat.w@kkumail.com',
+        year: '3',
+        title: 'การสื่อสารภาษาอังกฤษเชิงวิชาการและแปลเอกสาร',
+        category: 'Language & Communication',
+        level: 4,
+        description: 'แปลบทคัดย่องานวิจัย สื่อประชาสัมพันธ์สองภาษา และเป็นพิธีกรในงานสัมมนาวิชาการระดับคณะมนุษยศาสตร์และสังคมศาสตร์',
+        evidenceType: 'Certificate',
+        evidenceUrl: 'https://www.kku.ac.th',
+        desiredSkill: 'ภาษาจีนเพื่อการสื่อสารธุรกิจ',
+        theme: 'slate',
+        isPublic: true
+      },
+      {
+        id: 'w5',
+        studentName: 'ชนิสรา จันทร',
+        email: 'chanisara.j@kkumail.com',
+        year: '3',
+        title: 'Project Management & Agile Event Organizing',
+        category: 'Management & Leadership',
+        level: 4,
+        description: 'บริหารจัดการโครงการพัฒนาศักยภาพนักศึกษา วางแผนไทม์ไลน์ 8 สัปดาห์ ประสานงานทีมข้ามสายงาน และประเมินผลโครงการ',
+        evidenceType: 'Project Report',
+        evidenceUrl: 'https://hs.kku.ac.th',
+        desiredSkill: 'Product Management',
+        theme: 'brick',
+        isPublic: true
+      },
+      {
+        id: 'w6',
+        studentName: 'เบญญาพร ไชยมงคล',
+        email: 'benyaporn.c@kkumail.com',
+        year: '2',
+        title: 'Information Architecture & Data Dictionary Design',
+        category: 'Research & Analytical',
+        level: 4,
+        description: 'จัดหมวดหมู่สารสนเทศและพจนานุกรมข้อมูลมาตรฐาน (Data Dictionary) ออกแบบแบบสอบถามและวิเคราะห์ความเที่ยงตรงของข้อมูล',
+        evidenceType: 'Project Report',
+        evidenceUrl: 'https://hs.kku.ac.th',
+        desiredSkill: 'SQL & Big Data',
+        theme: 'gold',
+        isPublic: true
+      },
+      {
+        id: 'w7',
+        studentName: 'ปภังกร ศรีขอนแก่น',
+        email: 'paphangkorn.s@kkumail.com',
+        year: '4',
+        title: 'Python Data Scraping & Statistical Modeling',
+        category: 'Digital & Technology',
+        level: 5,
+        description: 'เขียนสคริปต์ Python ดึงข้อมูล วิเคราะห์ความสัมพันธ์ตัวแปรเชิงสถิติ และสร้างโมเดลแนะนำการจับคู่ทีมทำงาน',
+        evidenceType: 'GitHub',
+        evidenceUrl: 'https://github.com',
+        desiredSkill: 'Deep Learning & NLP',
+        theme: 'slate',
+        isPublic: true
+      },
+      {
+        id: 'w8',
+        studentName: 'ณัฐกฤตา อินทร์แปลง',
+        email: 'nattakrita.i@kkumail.com',
+        year: '1',
+        title: 'จิตอาสาพัฒนาชุมชนและวิทยากรกระบวนการเรียนรู้',
+        category: 'Social & Other',
+        level: 3,
+        description: 'จัดกิจกรรมส่งเสริมการรู้เท่าทันสื่อดิจิทัลให้แก่เยาวชนในจังหวัดขอนแก่น และทำงานร่วมกับเครือข่ายนักศึกษาจิตอาสา',
+        evidenceType: 'None',
+        evidenceUrl: '',
+        desiredSkill: 'Graphic Design & Video Editing',
+        theme: 'sunset',
+        isPublic: true
+      }
+    ];
+
+    const INITIAL_TEAMS = [
+      {
+        id: 't1',
+        title: 'ทีมพัฒนาต้นแบบ KKU Smart Library Assistant',
+        owner: 'วรรณทิตา ประไพร (ปี 2)',
+        roles: ['UI/UX Designer (Figma)', 'AI / Prompt Engineer'],
+        desc: 'กำลังฟอร์มทีมส่งประกวดนวัตกรรมสารสนเทศระดับมหาวิทยาลัย ต้องการเพื่อนที่ถนัดออกแบบหน้าจอและจัดการฐานข้อมูลความรู้ครับ',
+        status: 'เปิดรับ 2 อัตรา'
+      },
+      {
+        id: 't2',
+        title: 'ทีมวิจัยวิเคราะห์แนวโน้มตลาดแรงงานสายดิจิทัล',
+        owner: 'ธนัญญา ภาพันธ์ (ปี 2)',
+        roles: ['Python Data Analyst', 'Content & Infographic'],
+        desc: 'ทำโครงงานวิเคราะห์ทักษะที่เป็นที่ต้องการของสายงาน Data & IT ในภาคอีสาน เพื่อทำรายงานสรุปเสนอสาขาวิชา',
+        status: 'เปิดรับ 2 อัตรา'
+      },
+      {
+        id: 't3',
+        title: 'ทีมจัดงาน HUSO Information Science Open House',
+        owner: 'ชนิสรา จันทร (ปี 3)',
+        roles: ['พิธีกร 2 ภาษา (TH/EN)', 'ช่างภาพและตัดต่อวิดีโอ'],
+        desc: 'รับสมัครทีมงานฝ่ายสื่อสารและประชาสัมพันธ์งานเปิดบ้านวิชาการ ต้อนรับนักเรียนมัธยมปลายเข้าเยี่ยมชมสาขา',
+        status: 'เปิดรับ 3 อัตรา'
+      }
+    ];
+
+    // =========================================================================
+    // 2. State Management (จัดเก็บและซิงค์ข้อมูลผ่าน LocalStorage)
+    // =========================================================================
+    let worksData = JSON.parse(localStorage.getItem('kku_dmine_works')) || INITIAL_WORKS;
+    let teamsData = JSON.parse(localStorage.getItem('kku_dmine_teams')) || INITIAL_TEAMS;
+    let currentUser = JSON.parse(localStorage.getItem('kku_dmine_user')) || null;
+
+    let selectedCategory = 'all';
+    let aiMatchEnabled = false;
+
+    function persistData() {
+      localStorage.setItem('kku_dmine_works', JSON.stringify(worksData));
+      localStorage.setItem('kku_dmine_teams', JSON.stringify(teamsData));
+      if (currentUser) {
+        localStorage.setItem('kku_dmine_user', JSON.stringify(currentUser));
+      } else {
+        localStorage.removeItem('kku_dmine_user');
+      }
+    }
+
+    // =========================================================================
+    // 3. Navigation & View Switching (กดเปลี่ยนได้ทุกเมนูอย่างลื่นไหล)
+    // =========================================================================
+    function switchView(viewName) {
+      ['explorer', 'teamboard', 'analytics'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const deskBtn = document.getElementById(`nav-${v}`);
+        const mobBtn = document.getElementById(`m-nav-${v}`);
+        if (deskBtn) {
+          deskBtn.classList.remove('bg-orange-50', 'text-[#A73B24]');
+          deskBtn.classList.add('text-slate-600');
+        }
+        if (mobBtn) {
+          mobBtn.classList.remove('bg-orange-50', 'text-[#A73B24]');
+          mobBtn.classList.add('text-slate-600');
+        }
+      });
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      const activeDesk = document.getElementById(`nav-${viewName}`);
+      const activeMob = document.getElementById(`m-nav-${viewName}`);
+      if (activeDesk) {
+        activeDesk.classList.add('bg-orange-50', 'text-[#A73B24]');
+        activeDesk.classList.remove('text-slate-600');
+      }
+      if (activeMob) {
+        activeMob.classList.add('bg-orange-50', 'text-[#A73B24]');
+        activeMob.classList.remove('text-slate-600');
+      }
+
+      if (viewName === 'analytics') renderAnalytics();
+      if (viewName === 'teamboard') renderTeamBoard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. All-World Languages Switcher (รองรับทุกภาษาบนโลก)
+    // =========================================================================
+    const UI_DICTIONARY = {
+      th: {
+        topBannerText: 'แพลตฟอร์มฐานข้อมูลและวิเคราะห์ศักยภาพนักศึกษา สาขาวิชาสารสนเทศศาสตร์ มหาวิทยาลัยขอนแก่น',
+        topBannerBtn: 'ลงทะเบียนทักษะเลย',
+        navExplorer: 'สำรวจทักษะนักศึกษา',
+        navTeam: 'ประกาศหาทีมโปรเจกต์',
+        navAnalytics: 'วิเคราะห์ภาพรวม (Dashboard)',
+        btnPostWork: 'ลงผลงาน / จัดการทักษะ',
+        btnLogin: 'เข้าสู่ระบบ มข.',
+        heroTitle: 'ค้นพบศักยภาพและทักษะนักศึกษา <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#A73B24] to-[#EAB308]">KKU D-Mine</span>',
+        heroSubtitle: 'ก้าวข้ามข้อจำกัดของเกรดเฉลี่ย สู่ฐานข้อมูลทักษะเชิงประจักษ์ 6 หมวดหมู่ พร้อมหลักฐานผลงานจริง เพื่อการสร้างทีมและพัฒนาศักยภาพอย่างเป็นระบบ'
+      },
+      en: {
+        topBannerText: 'Student Skills Intelligence Platform • Information Science, Khon Kaen University',
+        topBannerBtn: 'Register Skills',
+        navExplorer: 'Skill Explorer',
+        navTeam: 'Team Board',
+        navAnalytics: 'Skill Analytics',
+        btnPostWork: 'Post Work / Manage Skills',
+        btnLogin: 'KKU Login',
+        heroTitle: 'Discover Student Potential with <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#A73B24] to-[#EAB308]">KKU D-Mine</span>',
+        heroSubtitle: 'Go beyond GPA with verified student portfolios across 6 standardized skill categories for cross-functional collaboration.'
+      }
+    };
+
+    function toggleLangDropdown() {
+      const dd = document.getElementById('langDropdown');
+      dd.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('langMenuWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('langDropdown').classList.add('hidden');
+      }
+    });
+
+    function selectQuickLanguage(langCode, flag, shortLabel) {
+      document.getElementById('currentLangFlag').textContent = flag;
+      document.getElementById('currentLangCode').textContent = shortLabel;
+      document.getElementById('langDropdown').classList.add('hidden');
+
+      // แปลข้อความ UI หลักทันทีถ้าเป็น TH หรือ EN
+      if (UI_DICTIONARY[langCode]) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (UI_DICTIONARY[langCode][key]) {
+            el.innerHTML = UI_DICTIONARY[langCode][key];
+          }
+        });
+      }
+
+      // สั่ง Google Translate แปลทั้งหน้าเว็บเป็นภาษาที่เลือก (รองรับทุกภาษาบนโลก)
+      const gtCombo = document.querySelector('.goog-te-combo');
+      if (gtCombo) {
+        gtCombo.value = langCode;
+        gtCombo.dispatchEvent(new Event('change'));
+      }
+      showToast(`เปลี่ยนภาษาแสดงผลเป็น ${shortLabel} เรียบร้อยแล้ว`);
+    }
+
+    // =========================================================================
+    // 5. KKU University Email Authentication (ล็อกอินด้วยเมล มข. เท่านั้น)
+    // =========================================================================
+    function updateAuthUI() {
+      const slot = document.getElementById('authHeaderSlot');
+      if (currentUser) {
+        const initials = currentUser.name.trim().slice(0, 2).toUpperCase();
+        slot.innerHTML = `
+          <button onclick="openManagerModal()" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-amber-300 bg-gradient-to-r from-orange-50 to-amber-50 hover:shadow-xs transition cursor-pointer" title="จัดการโปรไฟล์และผลงานของคุณ">
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#A73B24] to-[#EAB308] text-white flex items-center justify-center text-xs font-bold">${initials}</span>
+            <div class="text-left hidden sm:block">
+              <div class="text-xs font-bold text-slate-800 leading-tight max-w-[110px] truncate">${currentUser.name}</div>
+              <div class="text-[10px] text-[#A73B24] leading-none">ชั้นปีที่ ${currentUser.year} • KKU</div>
+            </div>
+          </button>
+        `;
+      } else {
+        slot.innerHTML = `
+          <button onclick="openLoginModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50/70 hover:bg-orange-100 text-[#A73B24] text-xs sm:text-sm font-medium transition cursor-pointer">
+            <span class="w-6 h-6 rounded-full bg-[#A73B24] text-white flex items-center justify-center text-xs font-bold">KKU</span>
+            <span data-i18n="btnLogin" class="hidden sm:inline">เข้าสู่ระบบ มข.</span>
+          </button>
+        `;
+      }
+    }
+
+    function openAuthOrManager() {
+      if (currentUser) {
+        openManagerModal();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginErrorBox').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function handleKkuLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const name = document.getElementById('loginName').value.trim();
+      const year = document.getElementById('loginYear').value;
+      const isPublic = document.getElementById('pdpaPublic').checked;
+      const errorBox = document.getElementById('loginErrorBox');
+
+      // ตรวจสอบโดเมนอีเมลมหาวิทยาลัยขอนแก่นอย่างเคร่งครัด
+      const isValidKkuEmail = email.endsWith('@kkumail.com') || email.endsWith('@kku.ac.th');
+      if (!isValidKkuEmail) {
+        errorBox.innerHTML = `<strong>ไม่สามารถเข้าสู่ระบบได้:</strong> กรุณาใช้อีเมลของมหาวิทยาลัยขอนแก่นที่ลงท้ายด้วย <code>@kkumail.com</code> หรือ <code>@kku.ac.th</code> เท่านั้น`;
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      currentUser = { email, name, year, isPublic };
+      persistData();
+      updateAuthUI();
+      closeModal('loginModal');
+      showToast(`ยินดีต้อนรับ ${name} เข้าสู่ระบบ KKU D-Mine`);
+      openManagerModal();
+    }
+
+    function quickDemoLogin() {
+      document.getElementById('loginEmail').value = 'wanthita.p@kkumail.com';
+      document.getElementById('loginName').value = 'วรรณทิตา ประไพร';
+      document.getElementById('loginYear').value = '2';
+      document.getElementById('pdpaPublic').checked = true;
+      handleKkuLogin(new Event('submit'));
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      persistData();
+      updateAuthUI();
+      closeModal('managerModal');
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    }
+
+    // =========================================================================
+    // 6. Portfolio & Skill Manager (เพิ่ม แก้ไข และลบผลงานได้จริง)
+    // =========================================================================
+    function openManagerModal() {
+      if (!currentUser) return openLoginModal();
+      document.getElementById('mgrUserName').textContent = `${currentUser.name} (ชั้นปีที่ ${currentUser.year})`;
+      document.getElementById('mgrUserEmail').textContent = currentUser.email;
+      document.getElementById('mgrAvatar').textContent = currentUser.name.trim().slice(0, 2).toUpperCase();
+      document.getElementById('mgrPublicToggle').checked = currentUser.isPublic;
+      resetWorkForm();
+      renderMyWorksList();
+      document.getElementById('managerModal').classList.remove('hidden');
+    }
+
+    function toggleUserPublicStatus() {
+      if (!currentUser) return;
+      currentUser.isPublic = document.getElementById('mgrPublicToggle').checked;
+      worksData = worksData.map(w => w.email === currentUser.email ? { ...w, isPublic: currentUser.isPublic } : w);
+      persistData();
+      renderSkillsGrid();
+      showToast(currentUser.isPublic ? 'เปิดเผยโปรไฟล์สู่สาธารณะแล้ว' : 'ซ่อนโปรไฟล์จากหน้าสาธารณะตามสิทธิ์ PDPA');
+    }
+
+    function renderMyWorksList() {
+      const container = document.getElementById('myWorksList');
+      const myWorks = worksData.filter(w => w.email === currentUser.email);
+      document.getElementById('myWorksCount').textContent = myWorks.length;
+
+      if (myWorks.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center rounded-2xl border border-dashed border-orange-200 bg-orange-50/30 text-xs text-slate-500">
+            คุณยังไม่มีรายการผลงานในระบบ กรอกแบบฟอร์มด้านซ้ายเพื่อเพิ่มทักษะและผลงานแรกของคุณได้เลย
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = myWorks.map(work => `
+        <div class="p-4 rounded-2xl border border-slate-200 hover:border-orange-300 bg-white transition shadow-2xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-md bg-orange-50 text-[#A73B24] mb-1">
+                ${CATEGORY_THAI[work.category] || work.category}
+              </span>
+              <h5 class="font-bold text-sm text-slate-900">${work.title}</h5>
+            </div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 shrink-0">Lv.${work.level}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${work.description}</p>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-400">${work.evidenceType !== 'None' ? '📎 ' + work.evidenceType : 'ประเมินตนเอง'}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="editStudentWork('${work.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold cursor-pointer">
+                ✏️ แก้ไข
+              </button>
+              <button onclick="deleteStudentWork('${work.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold cursor-pointer">
+                🗑️ ลบ
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveStudentWork(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const editId = document.getElementById('editWorkId').value;
+      const workPayload = {
+        id: editId || 'w_' + Date.now(),
+        studentName: currentUser.name,
+        email: currentUser.email,
+        year: currentUser.year,
+        title: document.getElementById('workTitle').value.trim(),
+        category: document.getElementById('workCategory').value,
+        level: parseInt(document.getElementById('workLevel').value, 10),
+        description: document.getElementById('workDesc').value.trim(),
+        evidenceType: document.getElementById('workEvidenceType').value,
+        evidenceUrl: document.getElementById('workEvidenceUrl').value.trim(),
+        desiredSkill: document.getElementById('workDesiredSkill').value.trim(),
+        theme: document.getElementById('workTheme').value,
+        isPublic: currentUser.isPublic
+      };
+
+      if (editId) {
+        worksData = worksData.map(w => w.id === editId ? workPayload : w);
+        showToast('แก้ไขข้อมูลทักษะและผลงานเรียบร้อยแล้ว');
+      } else {
+        worksData.unshift(workPayload);
+        showToast('เพิ่มผลงานและทักษะใหม่เข้าสู่ระบบแล้ว');
+      }
+
+      persistData();
+      resetWorkForm();
+      renderMyWorksList();
+      renderSkillsGrid();
+    }
+
+    function editStudentWork(id) {
+      const work = worksData.find(w => w.id === id);
+      if (!work) return;
+
+      document.getElementById('editWorkId').value = work.id;
+      document.getElementById('workTitle').value = work.title;
+      document.getElementById('workCategory').value = work.category;
+      document.getElementById('workLevel').value = work.level;
+      document.getElementById('workDesc').value = work.description;
+      document.getElementById('workEvidenceType').value = work.evidenceType;
+      document.getElementById('workEvidenceUrl').value = work.evidenceUrl || '';
+      document.getElementById('workDesiredSkill').value = work.desiredSkill || '';
+      document.getElementById('workTheme').value = work.theme || 'brick';
+
+      document.getElementById('formModeTitle').textContent = '✏️ แก้ไขข้อมูลทักษะและผลงาน';
+      document.getElementById('saveWorkBtn').textContent = 'บันทึกการแก้ไขข้อมูล';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    }
+
+    function deleteStudentWork(id) {
+      worksData = worksData.filter(w => w.id !== id);
+      persistData();
+      renderMyWorksList();
+      renderSkillsGrid();
+      showToast('ลบรายการผลงานออกจากระบบแล้ว');
+    }
+
+    function resetWorkForm() {
+      document.getElementById('editWorkId').value = '';
+      document.getElementById('workTitle').value = '';
+      document.getElementById('workCategory').value = 'Digital & Technology';
+      document.getElementById('workLevel').value = '3';
+      document.getElementById('workDesc').value = '';
+      document.getElementById('workEvidenceType').value = 'Portfolio';
+      document.getElementById('workEvidenceUrl').value = '';
+      document.getElementById('workDesiredSkill').value = '';
+      document.getElementById('workTheme').value = 'brick';
+
+      document.getElementById('formModeTitle').textContent = '+ ลงผลงาน / เพิ่มทักษะใหม่';
+      document.getElementById('saveWorkBtn').textContent = 'บันทึกข้อมูลทักษะและผลงาน';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. Skill Explorer Filtering & Fastwork-style Visual Cards
+    // =========================================================================
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        const isMatch = tab.getAttribute('data-cat') === cat;
+        if (isMatch) {
+          tab.classList.add('border-[#D9531E]', 'bg-orange-50/70');
+          tab.classList.remove('border-transparent');
+        } else {
+          tab.classList.remove('border-[#D9531E]', 'bg-orange-50/70');
+          tab.classList.add('border-transparent');
+        }
+      });
+      handleFilterChange();
+    }
+
+    function toggleAiMatch() {
+      aiMatchEnabled = !aiMatchEnabled;
+      const toggle = document.getElementById('aiMatchToggle');
+      const knob = document.getElementById('aiMatchKnob');
+      const banner = document.getElementById('aiMatchBanner');
+
+      toggle.setAttribute('aria-checked', aiMatchEnabled);
+      if (aiMatchEnabled) {
+        toggle.classList.remove('bg-slate-200');
+        toggle.classList.add('bg-[#D9531E]');
+        knob.classList.add('translate-x-4.5');
+        banner.classList.remove('hidden');
+      } else {
+        toggle.classList.add('bg-slate-200');
+        toggle.classList.remove('bg-[#D9531E]');
+        knob.classList.remove('translate-x-4.5');
+        banner.classList.add('hidden');
+      }
+    }
+
+    function applyAiPreset(type) {
+      selectCategory('all');
+      document.getElementById('searchInput').value = type === 'web' ? 'Web' : 'Data';
+      handleFilterChange();
+      showToast('AI Skill Match คัดกรองสมาชิกที่มีทักษะตรงโจทย์ให้แล้ว');
+    }
+
+    function resetFilters() {
+      selectedCategory = 'all';
+      selectCategory('all');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterYear').value = 'all';
+      document.getElementById('filterLevel').value = '0';
+      document.getElementById('filterVerified').checked = false;
+      handleFilterChange();
+    }
+
+    function handleFilterChange() {
+      renderSkillsGrid();
+    }
+
+    function renderSkillsGrid() {
+      const grid = document.getElementById('skillsGrid');
+      const emptyState = document.getElementById('emptySkillsState');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const yearFilter = document.getElementById('filterYear').value;
+      const minLevel = parseInt(document.getElementById('filterLevel').value, 10);
+      const verifiedOnly = document.getElementById('filterVerified').checked;
+
+      const filtered = worksData.filter(w => {
+        if (!w.isPublic) return false;
+        if (selectedCategory !== 'all' && w.category !== selectedCategory) return false;
+        if (yearFilter !== 'all' && w.year !== yearFilter) return false;
+        if (w.level < minLevel) return false;
+        if (verifiedOnly && (!w.evidenceUrl || w.evidenceType === 'None')) return false;
+
+        if (query) {
+          const hay = `${w.title} ${w.studentName} ${w.description} ${w.category} ${CATEGORY_THAI[w.category] || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('resultCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(work => {
+        const grad = THEME_STYLES[work.theme] || THEME_STYLES.brick;
+        const hasEvidence = work.evidenceUrl && work.evidenceType !== 'None';
+
+        return `
+          <article onclick="openWorkDetail('${work.id}')" class="group bg-white rounded-2xl border border-orange-100/90 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer">
+            <!-- Visual Cover Header (เลียนแบบการ์ดภาพปกตัวหนังสือขาวด้านล่างของ Fastwork) -->
+            <div class="relative h-36 bg-gradient-to-br ${grad} p-4 flex flex-col justify-between overflow-hidden">
+              <!-- ลายเรขาคณิตประดับ -->
+              <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
+              <div class="flex items-center justify-between gap-2 relative z-10">
+                <span class="px-2.5 py-0.5 rounded-full bg-black/30 backdrop-blur-xs text-white text-[10px] font-medium">
+                  ${CATEGORY_THAI[work.category] || work.category}
+                </span>
+                ${hasEvidence ? `
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold flex items-center gap-1 shadow-xs">
+                    ✓ Verified
+                  </span>
+                ` : ''}
+              </div>
+              <div class="relative z-10">
+                <h3 class="text-white font-bold text-base leading-snug line-clamp-2 drop-shadow-xs group-hover:text-amber-200 transition">
+                  ${work.title}
+                </h3>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3 font-body">
+                  ${work.description}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-7 h-7 rounded-full bg-orange-100 text-[#A73B24] font-bold text-xs flex items-center justify-center shrink-0">
+                    ${work.studentName.slice(0, 1)}
+                  </div>
+                  <div class="truncate">
+                    <div class="text-xs font-semibold text-slate-800 truncate">${work.studentName}</div>
+                    <div class="text-[10px] text-slate-500">สารสนเทศศาสตร์ ปี ${work.year}</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-orange-50 text-[#A73B24] font-bold text-xs">
+                    Lv.${work.level}/5
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openWorkDetail(id) {
+      const work = worksData.find(w => w.id === id);
+      if (!work) return;
+      const grad = THEME_STYLES[work.theme] || THEME_STYLES.brick;
+      const hasEvidence = work.evidenceUrl && work.evidenceType !== 'None';
+
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="bg-gradient-to-br ${grad} p-6 sm:p-7 text-white">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-medium">${CATEGORY_THAI[work.category] || work.category}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-xs font-bold">${LEVEL_LABELS[work.level]}</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold leading-snug">${work.title}</h3>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-orange-50/70 border border-orange-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[#A73B24] text-white font-bold flex items-center justify-center">
+                ${work.studentName.slice(0, 1)}
+              </div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">${work.studentName}</div>
+                <div class="text-xs text-slate-500">นักศึกษาชั้นปีที่ ${work.year} • สาขาวิชาสารสนเทศศาสตร์ มข.</div>
+              </div>
+            </div>
+            <span class="text-[11px] bg-white px-2.5 py-1 rounded-lg border border-orange-200 text-[#A73B24] font-medium">ยืนยันตัวตนแล้ว</span>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">รายละเอียดประสบการณ์และผลงาน</h4>
+            <p class="text-sm text-slate-700 leading-relaxed font-body">${work.description}</p>
+          </div>
+
+          ${work.desiredSkill ? `
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-slate-700">
+              <strong class="text-amber-900">ทักษะที่สนใจแลกเปลี่ยน / พัฒนาเพิ่มเติม:</strong> ${work.desiredSkill}
+            </div>
+          ` : ''}
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            ${hasEvidence ? `
+              <a href="${work.evidenceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#A73B24] to-[#D9531E] text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition">
+                <span>🔗 เปิดดูหลักฐานผลงาน (${work.evidenceType})</span>
+              </a>
+            ` : `
+              <span class="text-xs text-slate-400">ข้อมูลชุดนี้เป็นการประเมินตนเอง (ไม่มีลิงก์แนบ)</span>
+            `}
+            <button onclick="closeModal('detailModal')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">
+              ปิดหน้าต่าง
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. Team Board (กระดานประกาศหาทีมทำงาน)
+    // =========================================================================
+    function renderTeamBoard() {
+      const grid = document.getElementById('teamBoardGrid');
+      grid.innerHTML = teamsData.map(t => `
+        <div class="bg-white rounded-3xl p-6 border border-orange-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${t.status}</span>
+              <span class="text-xs text-slate-400">KKU IS Project</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-2">${t.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">${t.desc}</p>
+            <div class="mb-4">
+              <div class="text-[11px] font-semibold text-slate-500 mb-1.5">ทักษะที่กำลังมองหา:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${t.roles.map(r => `<span class="px-2.5 py-1 rounded-lg bg-orange-50 text-[#A73B24] text-xs font-medium">${r}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-700">โดย ${t.owner}</span>
+            <button onclick="showToast('ส่งคำขอเข้าร่วมทีมไปยัง ${t.owner} เรียบร้อยแล้ว')" class="px-3.5 py-1.5 rounded-xl bg-[#A73B24] hover:bg-[#862B18] text-white text-xs font-semibold cursor-pointer">
+              สนใจร่วมทีม
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTeamPostModal() {
+      if (!currentUser) {
+        showToast('กรุณาเข้าสู่ระบบด้วยเมล มข. ก่อนลงประกาศหาทีม');
+        return openLoginModal();
+      }
+      document.getElementById('teamModal').classList.remove('hidden');
+    }
+
+    function submitTeamPost(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const newPost = {
+        id: 't_' + Date.now(),
+        title: document.getElementById('teamTitle').value.trim(),
+        owner: `${currentUser.name} (ปี ${currentUser.year})`,
+        roles: document.getElementById('teamRoles').value.split(',').map(s => s.trim()).filter(Boolean),
+        desc: document.getElementById('teamDesc').value.trim(),
+        status: 'เปิดรับสมาชิก'
+      };
+      teamsData.unshift(newPost);
+      persistData();
+      closeModal('teamModal');
+      renderTeamBoard();
+      showToast('เผยแพร่ประกาศหาสมาชิกทีมเรียบร้อยแล้ว');
+    }
+
+    // =========================================================================
+    // 9. Skill Analytics Dashboard (ประมวลผล KPI & กราฟสดจากข้อมูลจริง)
+    // =========================================================================
+    function renderAnalytics() {
+      const uniqueStudents = new Set(worksData.map(w => w.email)).size;
+      const totalSkills = worksData.length;
+      const avgLevel = totalSkills ? (worksData.reduce((sum, w) => sum + w.level, 0) / totalSkills).toFixed(1) : '0.0';
+      const verifiedCount = worksData.filter(w => w.evidenceUrl && w.evidenceType !== 'None').length;
+      const evidenceRate = totalSkills ? Math.round((verifiedCount / totalSkills) * 100) : 0;
+
+      document.getElementById('kpiTotalStudents').textContent = uniqueStudents;
+      document.getElementById('kpiTotalSkills').textContent = totalSkills;
+      document.getElementById('kpiAvgLevel').textContent = avgLevel;
+      document.getElementById('kpiEvidenceRate').textContent = evidenceRate;
+
+      // กราฟแท่งแสดงการกระจายตัวตาม 6 หมวดหมู่
+      const catContainer = document.getElementById('categoryChartContainer');
+      const categories = Object.keys(CATEGORY_THAI);
+      catContainer.innerHTML = categories.map(cat => {
+        const items = worksData.filter(w => w.category === cat);
+        const count = items.length;
+        const pct = totalSkills ? Math.round((count / totalSkills) * 100) : 0;
+        const catAvg = count ? (items.reduce((s, i) => s + i.level, 0) / count).toFixed(1) : '0.0';
+
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-800">${CATEGORY_THAI[cat]}</span>
+              <span class="text-slate-500">${count} รายการ (${pct}%) • เฉลี่ย Lv.${catAvg}</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-orange-50 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-[#A73B24] to-[#EAB308]" style="width: ${Math.max(pct, 6)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // สรุป Skill Gaps จากข้อมูลจริง
+      const gapMap = {};
+      worksData.forEach(w => {
+        if (w.desiredSkill) {
+          gapMap[w.desiredSkill] = (gapMap[w.desiredSkill] || 0) + 1;
+        }
+      });
+      const sortedGaps = Object.entries(gapMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      document.getElementById('skillGapContainer').innerHTML = sortedGaps.map(([skill, num], idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-amber-400 text-slate-900 font-bold flex items-center justify-center text-[11px]">${idx + 1}</span>
+            <span class="font-semibold text-slate-800">${skill}</span>
+          </div>
+          <span class="text-[#A73B24] font-bold">${num} คนสนใจ</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 10. Utilities (Modal & Toast)
+    // =========================================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAuthUI();
+      renderSkillsGrid();
+      renderAnalytics();
+    });
+  </script>
 </body>
 </html>
